@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', function () {
       };
 
       const self = {
-         createGame: (oldGame) => util.deepFreeze(util.createGame(oldGame)),
+         createGame: (oldGame) => util.deepCopy(util.createGame(oldGame), Object.freeze),
          hasPlayerWon: function (game, player) {
             // row:
             if (game.board.some(
@@ -229,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
                ? 2
                : 1
             );
-            return util.deepFreeze(newGame);
+            return util.deepCopy(newGame, Object.freeze);
          },
          makeRandomMove: function (game) {
             if (self.isGameOver(game)) {
